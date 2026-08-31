@@ -1,0 +1,11 @@
+services:
+  postgress:
+    image: postgres:18-trixie
+    environment:
+      POSTGRES_DB: mobility
+      POSTGRES_USER: postgress
+      POSTGRES_PASSWORD: Pass1234
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./database/postgres:/docker-entrypoint-initdb.d:ro
